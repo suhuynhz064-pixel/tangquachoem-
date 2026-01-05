@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Vũ Trụ Của Anh ❤️</title>
+    <style>
+        :root { --pink: #ff8fab; --glow: #fb6f92; --bg: #020205; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); font-family: 'Arial', sans-serif; }
+
+        /* NỀN DẢI NGÂN HÀ CHUYÊN NGHIỆP */
+        #galaxy { 
+            position: fixed; inset: 0; 
+            background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #050510 50%, #000 100%); 
+            display: none; 
+            overflow: hidden;
+        }
+        
+        /* QUỸ ĐẠO NEON */
+        .orbit-path {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 520px; height: 320px;
+            border: 1.5px solid rgba(251, 111, 146, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(65deg) rotateY(-10deg);
+            box-shadow: 0 0 20px rgba(251, 111, 146, 0.2), inset 0 0 20px rgba(251, 111, 146, 0.1);
+            transform-style: preserve-3d;
+        }
+
+        .orbit-photos-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 520px; height: 320px;
+            transform: translate(-50%, -50%) rotateX(65deg) rotateY(-10deg);
+            transform-style: preserve-3d;
+            animation: rotatePhotosContainer 30s linear infinite;
+        }
+
+        @keyframes rotatePhotosContainer {
+            from { transform: translate(-50%, -50%) rotateX(65deg) rotateY(-10deg) rotateZ(0deg); }
+            to { transform: translate(-50%, -50%) rotateX(65deg) rotateY(-10deg) rotateZ(360deg); }
+        }
+
+        /* ẢNH NGƯỜI YÊU */
+        .photo-wrapper {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: counterRotatePhoto 30s linear infinite; 
+        }
+
+        @keyframes counterRotatePhoto {
+            from { transform: rotateZ(0deg); }
+            to { transform: rotateZ(-360deg); }
+        }
+
+        .photo-wrapper img {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            object-fit: cover;
+            box-shadow: 0 0 15px var(--pink);
+            transform: rotateX(-65deg); 
+            transition: 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-wrapper img.zoomed {
+            position: fixed;
+            top: 50% !important; left: 50% !important;
+            width: 85vw !important; height: 85vw !important;
+            max-width: 380px; max-height: 380px;
+            margin-left: -42.5vw !important; margin-top: -42.5vw !important;
+            border-radius: 20px;
+            z-index: 5000;
+            transform: none !important;
+        }
+
+        /* ICON RƠI DẢI NGÂN HÀ */
+        .star-particle {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            filter: blur(1px);
+        }
+
+        /* BOX CÂU HỎI */
+        #question-container {
+            position: absolute;
+            bottom: 5%; left: 50%;
+            transform: translateX(-50%);
+            width: 92%; max-width: 360px;
+            z-index: 2000; display: none;
+        }
+
+        .chat-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px; border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-group { display: flex; justify-content: space-around; margin-top: 15px; }
+        .btn-yes { background: #ff4d6d; color: white; border: none; padding: 10px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; }
+        .btn-no { background: #ddd; color: #777; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; position: relative; }
+
+        /* MÀN HÌNH CHÀO */
+        #welcome { 
+            position: fixed; inset: 0; z-index: 3000; 
+            background: #000; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; 
+        }
+        .gift-btn { font-size: 80px; cursor: pointer; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+    <audio id="music1" src="https://files.catbox.moe/xitegx.mp3" loop></audio>
+    <audio id="music2" src="https://files.catbox.moe/4ap4t7.mp3" loop></audio>
+
+    <div id="welcome" onclick="startUniverse()">
+        <div class="gift-btn">🎁</div>
+        <p style="color:white; margin-top:20px; letter-spacing: 2px;">CHẠM ĐỂ KHỞI TẠO VŨ TRỤ</p>
+    </div>
+
+    <div id="galaxy">
+        <div class="orbit-path"></div>
+        <div class="orbit-photos-container" id="orbit-box"></div>
+    </div>
+
+    <div id="question-container">
+        <div class="chat-box">
+            <h2 id="q-text" style="font-size: 18px; color: #333;">Trong dải ngân hà này,<br>em là vì sao duy nhất của anh. ❤️</h2>
+            <div class="btn-group" id="btn-group">
+                <button class="btn-yes" onclick="accepted()">ĐỒNG Ý ❤️</button>
+                <button class="btn-no" id="no-btn" onmouseover="moveNo()">KHÔNG</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photos = [
+            'https://files.catbox.moe/79mndg.jpeg', 'https://files.catbox.moe/4v3kkr.jpeg',
+            'https://files.catbox.moe/3f2qpv.jpeg', 'https://files.catbox.moe/kuavci.jpeg',
+            'https://files.catbox.moe/erhrtj.jpeg', 'https://files.catbox.moe/p9s0ip.jpeg',
+            'https://files.catbox.moe/c4focj.jpeg', 'https://files.catbox.moe/hgd4hs.jpeg'
+        ];
+
+        function startUniverse() {
+            // Phát ngẫu nhiên 1 trong 2 bài nhạc hoặc cả hai tùy ý bạn, ở đây mình phát music1
+            document.getElementById('music1').play();
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('galaxy').style.display = 'block';
+            document.getElementById('question-container').style.display = 'block';
+
+            const orbitBox = document.getElementById('orbit-box');
+            photos.forEach((url, i) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'photo-wrapper';
+                const angle = (i * (360 / photos.length)) * (Math.PI / 180);
+                const x = Math.cos(angle) * 260; // radiusX
+                const y = Math.sin(angle) * 160; // radiusY
+                wrapper.style.left = `calc(50% + ${x}px)`;
+                wrapper.style.top = `calc(50% + ${y}px)`;
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.onclick = (e) => { e.stopPropagation(); img.classList.toggle('zoomed'); };
+                wrapper.appendChild(img);
+                orbitBox.appendChild(wrapper);
+            });
+
+            // Hiệu ứng hạt ngân hà rơi
+            setInterval(createGalaxyParticle, 100);
+        }
+
+        function createGalaxyParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'star-particle';
+            const size = Math.random() * 3 + 'px';
+            particle.style.width = size;
+            particle.style.height = size;
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '-10px';
+            particle.style.background = `rgba(255, 255, 255, ${Math.random()})`;
+            particle.style.boxShadow = `0 0 5px white`;
+            
+            const duration = Math.random() * 3000 + 2000;
+            particle.animate([
+                { transform: 'translateY(0) scale(1)', opacity: 1 },
+                { transform: `translateY(110vh) scale(0)`, opacity: 0 }
+            ], { duration: duration, easing: 'linear' });
+
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), duration);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * 70 + 10 + '%';
+            btn.style.top = Math.random() * 70 + 10 + '%';
+        }
+
+        function accepted() {
+            document.getElementById('btn-group').style.display = 'none';
+            document.getElementById('q-text').innerHTML = "<span style='color:#ff4d6d; font-size: 22px;'>ANH YÊU EM! ❤️</span><br>Vũ trụ này chỉ có chúng ta.";
+            // Đổi sang nhạc 2 khi đồng ý để thêm phần lãng mạn
+            document.getElementById('music1').pause();
+            document.getElementById('music2').play();
+            // Tăng tốc độ rơi hạt ngân hà
+            setInterval(createGalaxyParticle, 20);
+        }
+    </script>
+</body>
+</html>
